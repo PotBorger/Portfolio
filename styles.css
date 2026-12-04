@@ -292,6 +292,99 @@ h3 {
   gap: 1.3rem;
 }
 
+/* neofetch card: sits beside the terminal on wide screens, after the actions below */
+.neofetch {
+  container-type: inline-size;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.neofetch p,
+.nf-art {
+  margin: 0;
+}
+
+.neofetch .nf-cmd {
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+}
+
+.nf-art {
+  color: var(--accent);
+  /* ponytail: art is 45 cols; 3.6cqi keeps it inside the card at any width */
+  font-size: min(0.8rem, 3.6cqi);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.nf-title {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.nf-title span {
+  color: var(--ink);
+}
+
+.nf-rule {
+  color: var(--muted);
+  line-height: 1;
+}
+
+.nf-info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0.6rem 0 1rem;
+}
+
+.nf-info dt {
+  font-weight: 700;
+  color: #9a4f00;
+}
+
+.nf-info dd {
+  margin: 0;
+}
+
+.nf-swatches {
+  display: flex;
+}
+
+.nf-swatches span {
+  width: 1.5rem;
+  height: 0.9rem;
+}
+
+.nf-swatches span:nth-child(1) { background: var(--bg); }
+.nf-swatches span:nth-child(2) { background: var(--bar); }
+.nf-swatches span:nth-child(3) { background: var(--accent); }
+.nf-swatches span:nth-child(4) { background: var(--muted); }
+.nf-swatches span:nth-child(5) { background: var(--accent-hot); }
+.nf-swatches span:nth-child(6) { background: var(--amber); }
+.nf-swatches span:nth-child(7) { background: var(--term-cmd); }
+.nf-swatches span:nth-child(8) { background: var(--line); }
+
+@media (min-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+
+  .hero-actions {
+    grid-column: 1;
+  }
+
+  .ascii-logo {
+    grid-column: 1 / -1;
+  }
+
+  .neofetch {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+}
+
 .ascii-logo {
   margin: 0;
   font-size: clamp(0.55rem, 1.4vw, 0.95rem);
