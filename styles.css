@@ -347,6 +347,16 @@ h3 {
   margin: 0;
 }
 
+.nf-info a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nf-info a:hover {
+  color: var(--accent-hot);
+}
+
 .nf-swatches {
   display: flex;
 }
