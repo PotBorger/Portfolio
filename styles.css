@@ -1,20 +1,24 @@
 :root {
-  --bg: #e6ecf5;
-  --panel: rgba(255, 255, 255, 0.96);
-  --panel-strong: #0a1532;
-  --ink: #0f172a;
-  --muted: #64748b;
-  --line: #c0cad9;
-  --line-strong: #0f172a;
-  --accent: #1e3a8a;
-  --accent-hot: #3b82f6;
-  --accent-soft: rgba(30, 58, 138, 0.12);
-  --term-bg: #0a1532;
-  --term-text: #dbeafe;
-  --term-dim: #94a3b8;
-  --term-prompt: #fbbf24;
-  --term-cmd: #93c5fd;
-  --shadow: 8px 8px 0 rgba(15, 23, 42, 0.16);
+  /* midnight + amber */
+  --bg: #0d1224;
+  --panel: #f7f4ec;
+  --panel-strong: #0a0f1f;
+  --ink: #141a2e;
+  --muted: #5a6075;
+  --line: #ddd5c3;
+  --line-strong: #0a0f1f;
+  --accent: #1f3a93;
+  --accent-hot: #b45f06;
+  --accent-soft: rgba(255, 181, 71, 0.28);
+  --amber: #ffb547;
+  --bar: #141b34;
+  --term-bg: #0a0f1f;
+  --term-text: #f3ecdd;
+  --term-dim: #9aa1bd;
+  --term-prompt: #ffb547;
+  --term-cmd: #ffd58a;
+  --shadow: 8px 8px 0 rgba(255, 181, 71, 0.22);
+  --pad: clamp(1.4rem, 2.5vw, 2rem);
 }
 
 html {
@@ -31,12 +35,13 @@ body {
   font-family: "IBM Plex Mono", ui-monospace, monospace;
   color: var(--ink);
   background:
-    linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-    radial-gradient(circle at 85% -10%, rgba(59, 130, 246, 0.14), transparent 35%),
-    radial-gradient(circle at -10% 100%, rgba(30, 58, 138, 0.18), transparent 40%),
-    linear-gradient(180deg, #e3e9f4 0%, #f0f4fa 100%);
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 85% -5%, rgba(255, 181, 71, 0.16), transparent 38%),
+    radial-gradient(circle at -10% 105%, rgba(70, 90, 200, 0.22), transparent 42%),
+    var(--bg);
   background-size: 28px 28px, 28px 28px, auto, auto, auto;
+  background-attachment: fixed;
   line-height: 1.65;
 }
 
@@ -170,7 +175,7 @@ img {
   border: 1px solid var(--ink);
   padding: 0.3rem 0.55rem;
   background: var(--ink);
-  color: #eef2f7 !important;
+  color: var(--amber) !important;
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
@@ -192,7 +197,7 @@ main {
 #experience,
 #stack,
 #contact {
-  padding: clamp(1.4rem, 2.5vw, 2rem);
+  padding: var(--pad);
 }
 
 .prompt {
@@ -256,18 +261,29 @@ h3 {
   margin-bottom: 1rem;
 }
 
+/* each section opens with a midnight title bar */
 .section-head {
   display: flex;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.4rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px dashed var(--line);
+  margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 1.6rem;
+  padding: 0.9rem var(--pad);
+  background: var(--bar);
+  border-bottom: 3px solid var(--amber);
 }
 
 .section-head .prompt {
   margin-bottom: 0;
+  color: var(--term-dim);
+}
+
+.section-head h2 {
+  color: var(--term-text);
+}
+
+.section-head h2::before {
+  color: var(--amber);
 }
 
 /* ── hero ─────────────────────────────── */
@@ -288,7 +304,7 @@ h3 {
   border: 1.5px solid var(--panel-strong);
   background: var(--term-bg);
   color: var(--term-text);
-  box-shadow: 6px 6px 0 rgba(24, 23, 21, 0.18);
+  box-shadow: 6px 6px 0 var(--amber);
   overflow: hidden;
   max-width: 720px;
 }
@@ -401,16 +417,16 @@ h3 {
 .contact-list a:hover {
   transform: translate(-2px, -2px);
   box-shadow: 4px 4px 0 var(--accent-soft);
-  background: #fafcff;
+  background: #fffaf0;
 }
 
 .btn-primary {
   background: var(--ink) !important;
-  color: #eef2f7 !important;
+  color: var(--amber) !important;
 }
 
 .btn-primary:hover {
-  box-shadow: 4px 4px 0 rgba(59, 130, 246, 0.4) !important;
+  box-shadow: 4px 4px 0 var(--amber) !important;
 }
 
 .card-tag {
@@ -469,7 +485,7 @@ h3 {
 
 .project:hover {
   border-color: var(--ink);
-  background: #fafcff;
+  background: #fffaf0;
 }
 
 .project-trigger {
@@ -671,7 +687,7 @@ h3 {
 /* ── footer ───────────────────────────── */
 .footer {
   padding: 1.5rem 0 0.25rem;
-  color: var(--muted);
+  color: var(--term-dim);
   text-align: center;
   font-size: 0.85rem;
 }
@@ -737,7 +753,7 @@ h3 {
   }
 
   .panel {
-    box-shadow: 5px 5px 0 rgba(24, 23, 21, 0.12);
+    box-shadow: 5px 5px 0 rgba(255, 181, 71, 0.22);
   }
 
   .topbar-inner,
@@ -747,7 +763,8 @@ h3 {
   #experience,
   #stack,
   #contact {
-    padding: 1.1rem;
+    --pad: 1.1rem;
+    padding: var(--pad);
   }
 
   .shell-bar {
