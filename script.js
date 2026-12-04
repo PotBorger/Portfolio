@@ -27,9 +27,9 @@ const introScript = [
   { type: "out", text: "messy problems made usable." },
   { type: "blank" },
   { type: "cmd", text: "ls status/" },
-  { type: "dim", text: "▸ interning @ fpt is — building an mcp system" },
-  { type: "dim", text: "▸ b.s. cs · university of utah · may 2027" },
-  { type: "dim", text: "▸ 3.8 gpa · llm-assisted code explorer · 709-test editor" },
+  { type: "dim", text: "▸ shipped khá niche — daily trivia game, 1,200+ players" },
+  { type: "dim", text: "▸ prev @ fpt is — healthcare ai mcp gateway" },
+  { type: "dim", text: "▸ b.s. cs · university of utah · may 2027 · 3.8 gpa" },
 ];
 
 function appendLine({ type, text }, container) {
