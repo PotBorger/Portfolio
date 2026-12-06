@@ -310,11 +310,16 @@ h3 {
 }
 
 .nf-art {
-  color: var(--accent);
-  /* ponytail: art is 45 cols; 3.6cqi keeps it inside the card at any width */
-  font-size: min(0.8rem, 3.6cqi);
-  line-height: 1.2;
+  display: block;
   margin-bottom: 1rem;
+}
+
+/* pixel-art buddy from todoclist: 3x at full size; pixelated keeps edges crisp when the card narrows */
+.nf-art img {
+  display: block;
+  width: min(100%, 384px);
+  height: auto;
+  image-rendering: pixelated;
 }
 
 .nf-title {
